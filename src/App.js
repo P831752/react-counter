@@ -8,13 +8,18 @@ import ScoreCardOperations from './components/scorecardoperations/ScoreCardOpera
 function App() {
   let counter = 10;
 // counter = counter + 1;
-let [score, scoreFun] = useState(100);
+let [score, setScore] = useState(100);
 console.log("Rendering:", score)
 
 function incrementCounter(value) {
   console.log("I am incrementing");
-  score = score + value;
-  scoreFun(score) 
+  /*score = score + value;
+  setScore(score)*/
+  /*setScore(function(currentValue) {
+    return currentValue + value
+  });*/
+  setScore(currentValue => currentValue + value);
+  
   console.log("Updated Score:", score)
   //counter = counter + 1
 }
